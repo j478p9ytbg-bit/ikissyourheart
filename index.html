@@ -1,414 +1,445 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>IKYH</title>
- <link rel="icon" type="image/png" href="logo.png">
- <link rel="apple-touch-icon" href="logo.png">
- <style>
-   * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IKYH</title>
+  <meta name="description" content="ikissyourheart – pre-owned brands und designer. Rundum geprüfte und gereinigte Originalware, sorgfältig verpackt und per same day shipping versendet.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preload" href="Ackbar.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-   @font-face {
-     font-family: 'Ackbar';
-     src: url('Ackbar.ttf') format('truetype');
-   }
+    @font-face {
+      font-family: 'Ackbar';
+      src: url('Ackbar.ttf') format('truetype');
+    }
 
-   body {
-     background: #ffffff;
-     color: #1A1A18;
-     font-family: sans-serif;
-   }
+    body {
+      background: #ffffff;
+      color: #1A1A18;
+      font-family: sans-serif;
+    }
 
-   /* ── STARTSEITE ── */
-   #home {
-     min-height: 100vh;
-     display: flex;
-     flex-direction: column;
-     align-items: center;
-     justify-content: center;
-   }
+    /* ── STARTSEITE ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
 
-   .logo-container {
-     display: flex;
-     align-items: center;
-     gap: 0px;
-     margin-bottom: 48px;
-   }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0px;
+      margin-bottom: 48px;
+    }
 
-   .logo-letter {
-     font-family: 'Ackbar', sans-serif;
-     font-size: 22vw;
-     font-weight: 900;
-     color: #1A1A18;
-     line-height: 1;
-     transition: color 0.15s ease;
-   }
+    .logo-letter {
+      font-family: 'Ackbar', sans-serif;
+      font-size: 22vw;
+      font-weight: 900;
+      color: #1A1A18;
+      line-height: 1;
+      transition: color 0.15s ease;
+    }
 
-   .logo-letter.rot { color: #E30613; }
+    .logo-letter.rot { color: #E30613; }
 
-   a.btn {
-     display: inline-block;
-     padding: 16px 40px;
-     background: #E30613;
-     color: #fff;
-     text-decoration: none;
-     font-size: 1.1rem;
-     letter-spacing: 0.05em;
-     transition: background 0.2s;
-   }
+    a.btn {
+      display: inline-block;
+      padding: 16px 40px;
+      background: #E30613;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
 
-   a.btn:hover { background: #1A1A18; }
+    a.btn:hover { background: #1A1A18; }
 
-   /* ── FOOTER ── */
-   #main-footer {
-     position: fixed;
-     bottom: 20px;
-     width: 100%;
-     text-align: center;
-     font-size: 0.85rem;
-   }
+    /* ── FOOTER ── */
+    #main-footer {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.85rem;
+    }
 
-   #main-footer span {
-     color: #999;
-     margin: 0 8px;
-     cursor: pointer;
-   }
+    #main-footer span {
+      color: #999;
+      margin: 0 8px;
+      cursor: pointer;
+    }
 
-   #main-footer span:hover { color: #1A1A18; }
+    #main-footer span:hover { color: #1A1A18; }
 
-   /* ── LEGAL SEITEN ── */
-   .legal-page {
-     display: none;
-     padding: 60px 40px;
-     max-width: 720px;
-     margin: 0 auto;
-     padding-bottom: 80px;
-   }
+    /* ── LEGAL SEITEN ── */
+    .legal-page {
+      display: none;
+      padding: 60px 40px;
+      max-width: 720px;
+      margin: 0 auto;
+      padding-bottom: 80px;
+    }
 
-   .legal-page.aktiv { display: block; }
+    .legal-page.aktiv { display: block; }
 
-   .legal-logo {
-     font-family: 'Ackbar', sans-serif;
-     font-size: 3rem;
-     font-weight: 900;
-     margin-bottom: 48px;
-     cursor: pointer;
-   }
+    .legal-logo {
+      font-family: 'Ackbar', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 32px;
+      cursor: pointer;
+    }
 
-   .legal-logo span { color: #E30613; }
+    .legal-logo span { color: #E30613; }
 
-   .legal-page h1 {
-     font-size: 1.6rem;
-     font-weight: 900;
-     margin-bottom: 32px;
-     text-transform: uppercase;
-     letter-spacing: 0.05em;
-   }
+    .slogan {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #e5e5e5;
+    }
 
-   .legal-page h2 {
-     font-size: 1rem;
-     font-weight: 700;
-     margin-top: 32px;
-     margin-bottom: 8px;
-     text-transform: uppercase;
-     letter-spacing: 0.04em;
-     color: #E30613;
-   }
+    .slogan .slogan-name {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #E30613;
+      margin-bottom: 6px;
+    }
 
-   .legal-page p,
-   .legal-page address {
-     font-size: 0.95rem;
-     line-height: 1.7;
-     font-style: normal;
-   }
+    .slogan .slogan-sub {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
 
-   .legal-page a { color: #1A1A18; text-decoration: underline; }
-   .legal-page a:hover { color: #E30613; }
+    .slogan p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
 
-   .back-link {
-     display: inline-block;
-     margin-top: 48px;
-     font-size: 0.85rem;
-     color: #999;
-     text-decoration: none;
-     cursor: pointer;
-   }
+    .legal-page h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-bottom: 32px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
 
-   .back-link:hover { color: #E30613; }
- </style>
+    .legal-page h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 32px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #E30613;
+    }
+
+    .legal-page p,
+    .legal-page address {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-style: normal;
+    }
+
+    .legal-page a { color: #1A1A18; text-decoration: underline; }
+    .legal-page a:hover { color: #E30613; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: #999;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .back-link:hover { color: #E30613; }
+  </style>
 </head>
 <body>
 
- <audio id="bg-music" loop preload="auto">
-   <source src="musik.mp3" type="audio/mpeg">
- </audio>
+  <audio id="bg-music" loop preload="auto">
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
 
- <!-- STARTSEITE -->
- <div id="home">
-   <div class="logo-container">
-     <span class="logo-letter" id="l0">I</span>
-     <span class="logo-letter" id="l1">K</span>
-     <span class="logo-letter" id="l2">Y</span>
-     <span class="logo-letter" id="l3">H</span>
-   </div>
-   <a class="btn" href="https://www.ebay.de/usr/ikissyourheart" target="_blank">
-     eBay Shop →
-   </a>
- </div>
+  <!-- STARTSEITE -->
+  <div id="home">
+    <div class="logo-container">
+      <span class="logo-letter" id="l0">I</span>
+      <span class="logo-letter" id="l1">K</span>
+      <span class="logo-letter" id="l2">Y</span>
+      <span class="logo-letter" id="l3">H</span>
+    </div>
+    <a class="btn" href="https://www.ebay.de/usr/ikissyourheart" target="_blank" rel="noopener noreferrer">
+      Zum eBay Shop →
+    </a>
+  </div>
 
- <!-- IMPRESSUM -->
- <div id="impressum" class="legal-page">
-   <div class="legal-logo" onclick="zeige('home')">I<span>K</span>YH</div>
-   <h1>Impressum</h1>
+  <!-- IMPRESSUM -->
+  <div id="impressum" class="legal-page">
+    <div class="legal-logo" onclick="zeige('home')">I<span>K</span>YH</div>
 
-   <h2>Angaben gemäß § 5 TMG</h2>
-   <address>
-     Deveci/Bremkamp GbR<br>
-     vertreten durch die Gesellschafter<br>
-     Sinan Deveci und Joshua Bremkamp<br><br>
-     Robertstr. 70<br>
-     44809 Bochum<br>
-     Deutschland
-   </address>
+    <div class="slogan">
+      <div class="slogan-name">ikissyourheart</div>
+      <div class="slogan-sub">pre-owned brands und designer</div>
+      <p>
+        Rundum geprüfte und gereinigte Originalware, sorgfältig verpackt und per
+        same day shipping versendet<br><br>
+        Detaillierte und zuverlässige Beschreibungen
+      </p>
+    </div>
 
-   <h2>Kontakt</h2>
-   <p>
-     Telefon: <a href="tel:+4915115537844">+49 151 15537844</a><br>
-     E-Mail: <a href="mailto:contact@ikissyourheart.com">contact@ikissyourheart.com</a>
-   </p>
+    <h1>Impressum</h1>
 
-   <h2>Umsatzsteuer-Identifikationsnummer</h2>
-   <p>
-     Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br>
-     DE 462059775
-   </p>
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <address>
+      Deveci/Bremkamp GbR<br>
+      vertreten durch die Gesellschafter<br>
+      Sinan Deveci und Joshua Bremkamp<br><br>
+      Robertstr. 70<br>
+      44809 Bochum<br>
+      Deutschland
+    </address>
 
-   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-   <address>
-     Sinan Deveci und Joshua Bremkamp<br>
-     Robertstr. 70<br>
-     44809 Bochum
-   </address>
+    <h2>Kontakt</h2>
+    <p>
+      E-Mail: <a href="mailto:contact@ikissyourheart.com">contact@ikissyourheart.com</a>
+    </p>
 
-   <h2>Streitschlichtung</h2>
-   <p>
-     Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
-     <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">
-       https://ec.europa.eu/consumers/odr/
-     </a><br><br>
-     Unsere E-Mail-Adresse finden Sie oben im Impressum.<br><br>
-     Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
-     Verbraucherschlichtungsstelle teilzunehmen.
-   </p>
+    <h2>Umsatzsteuer-Identifikationsnummer</h2>
+    <p>
+      Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br>
+      DE 462059775
+    </p>
 
-   <h2>Haftung für Inhalte</h2>
-   <p>
-     Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen
-     Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir
-     als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
-     Informationen zu überwachen oder nach Umständen zu forschen, die auf eine
-     rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der
-     Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
-     Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer
-     konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden
-     Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
-   </p>
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <address>
+      Sinan Deveci und Joshua Bremkamp<br>
+      Robertstr. 70<br>
+      44809 Bochum
+    </address>
 
-   <h2>Haftung für Links</h2>
-   <p>
-     Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir
-     keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine
-     Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige
-     Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum
-     Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige
-     Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente
-     inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte
-     einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen
-     werden wir derartige Links umgehend entfernen.
-   </p>
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>
+      Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+      Verbraucherschlichtungsstelle teilzunehmen.
+    </p>
 
-   <h2>Urheberrecht</h2>
-   <p>
-     Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten
-     unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung,
-     Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes
-     bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
-     Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen
-     Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt
-     wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte
-     Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine
-     Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden
-     Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte
-     umgehend entfernen.
-   </p>
+    <h2>Haftung für Inhalte</h2>
+    <p>
+      Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen
+      Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir
+      als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
+      Informationen zu überwachen oder nach Umständen zu forschen, die auf eine
+      rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der
+      Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+      Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer
+      konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden
+      Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+    </p>
 
-   <span class="back-link" onclick="zeige('home')">← Zurück zur Startseite</span>
- </div>
+    <h2>Haftung für Links</h2>
+    <p>
+      Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir
+      keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine
+      Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige
+      Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum
+      Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige
+      Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente
+      inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte
+      einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen
+      werden wir derartige Links umgehend entfernen.
+    </p>
 
- <!-- DATENSCHUTZ -->
- <div id="datenschutz" class="legal-page">
-   <div class="legal-logo" onclick="zeige('home')">I<span>K</span>YH</div>
-   <h1>Datenschutzerklärung</h1>
+    <h2>Urheberrecht</h2>
+    <p>
+      Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten
+      unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung,
+      Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes
+      bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+      Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen
+      Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt
+      wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte
+      Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine
+      Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden
+      Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte
+      umgehend entfernen.
+    </p>
 
-   <h2>1. Verantwortlicher</h2>
-   <address>
-     Deveci/Bremkamp GbR<br>
-     Sinan Deveci und Joshua Bremkamp<br>
-     Robertstr. 70<br>
-     44809 Bochum<br>
-     Deutschland<br><br>
-     Telefon: <a href="tel:+4915115537844">+49 151 15537844</a><br>
-     E-Mail: <a href="mailto:contact@ikissyourheart.com">contact@ikissyourheart.com</a>
-   </address>
+    <span class="back-link" onclick="zeige('home')">← Zurück zur Startseite</span>
+  </div>
 
-   <h2>2. Allgemeines zur Datenverarbeitung</h2>
-   <p>
-     Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst und behandeln Ihre
-     personenbezogenen Daten vertraulich und entsprechend der gesetzlichen
-     Datenschutzvorschriften sowie dieser Datenschutzerklärung. Die Nutzung unserer
-     Website ist in der Regel ohne Angabe personenbezogener Daten möglich.
-   </p>
+  <!-- DATENSCHUTZ -->
+  <div id="datenschutz" class="legal-page">
+    <div class="legal-logo" onclick="zeige('home')">I<span>K</span>YH</div>
+    <h1>Datenschutzerklärung</h1>
 
-   <h2>3. Hosting durch GitHub Pages</h2>
-   <p>
-     Diese Website wird gehostet von GitHub Inc., 88 Colin P Kelly Jr St, San Francisco,
-     CA 94107, USA. GitHub ist Empfänger Ihrer personenbezogenen Daten. Dies entspricht
-     unserem berechtigten Interesse im Sinne des Art. 6 Abs. 1 S. 1 lit. f DSGVO, selbst
-     keinen Server vorhalten zu müssen.<br><br>
-     Beim Aufruf dieser Website verarbeitet GitHub automatisch sogenannte Server-Logfiles,
-     die Ihr Browser übermittelt. Diese beinhalten insbesondere:
-   </p>
-   <p style="margin-top: 12px; padding-left: 16px;">
-     – IP-Adresse des anfragenden Rechners<br>
-     – Datum und Uhrzeit des Zugriffs<br>
-     – Name und URL der abgerufenen Datei<br>
-     – Website, von der aus der Zugriff erfolgt (Referrer-URL)<br>
-     – verwendeter Browser und ggf. das Betriebssystem Ihres Rechners<br>
-     – Name Ihres Access-Providers
-   </p>
-   <p style="margin-top: 12px;">
-     GitHub hat sich dem EU-US Data Privacy Framework angeschlossen und bietet damit
-     ein angemessenes Datenschutzniveau. Weitere Informationen entnehmen Sie der
-     Datenschutzerklärung von GitHub:
-     <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-        target="_blank" rel="noopener noreferrer">
-       GitHub Privacy Statement
-     </a>
-   </p>
+    <h2>1. Verantwortlicher</h2>
+    <address>
+      Deveci/Bremkamp GbR<br>
+      Sinan Deveci und Joshua Bremkamp<br>
+      Robertstr. 70<br>
+      44809 Bochum<br>
+      Deutschland<br><br>
+      E-Mail: <a href="mailto:contact@ikissyourheart.com">contact@ikissyourheart.com</a>
+    </address>
 
-   <h2>4. Keine Cookies</h2>
-   <p>
-     Diese Website verwendet keine Cookies. Es werden keine Tracking- oder
-     Analysetools eingesetzt.
-   </p>
+    <h2>2. Allgemeines zur Datenverarbeitung</h2>
+    <p>
+      Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst und behandeln Ihre
+      personenbezogenen Daten vertraulich und entsprechend der gesetzlichen
+      Datenschutzvorschriften sowie dieser Datenschutzerklärung. Die Nutzung unserer
+      Website ist in der Regel ohne Angabe personenbezogener Daten möglich.
+    </p>
 
-   <h2>5. Externe Links</h2>
-   <p>
-     Diese Website enthält einen Link zum eBay-Shop der Deveci/Bremkamp GbR.
-     Beim Anklicken dieses Links verlassen Sie unsere Website. Für die Inhalte
-     und Datenschutzpraktiken von eBay sind wir nicht verantwortlich. Es gelten
-     die Datenschutzbestimmungen von eBay Inc.
-   </p>
+    <h2>3. Hosting durch GitHub Pages</h2>
+    <p>
+      Diese Website wird gehostet von GitHub Inc., 88 Colin P Kelly Jr St, San Francisco,
+      CA 94107, USA. GitHub ist Empfänger Ihrer personenbezogenen Daten. Dies entspricht
+      unserem berechtigten Interesse im Sinne des Art. 6 Abs. 1 S. 1 lit. f DSGVO, selbst
+      keinen Server vorhalten zu müssen.<br><br>
+      Beim Aufruf dieser Website verarbeitet GitHub automatisch sogenannte Server-Logfiles,
+      die Ihr Browser übermittelt. Diese beinhalten insbesondere:
+    </p>
+    <p style="margin-top: 12px; padding-left: 16px;">
+      – IP-Adresse des anfragenden Rechners<br>
+      – Datum und Uhrzeit des Zugriffs<br>
+      – Name und URL der abgerufenen Datei<br>
+      – Website, von der aus der Zugriff erfolgt (Referrer-URL)<br>
+      – verwendeter Browser und ggf. das Betriebssystem Ihres Rechners<br>
+      – Name Ihres Access-Providers
+    </p>
+    <p style="margin-top: 12px;">
+      GitHub hat sich dem EU-US Data Privacy Framework angeschlossen und bietet damit
+      ein angemessenes Datenschutzniveau. Weitere Informationen entnehmen Sie der
+      Datenschutzerklärung von GitHub:
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+         target="_blank" rel="noopener noreferrer">
+        GitHub Privacy Statement
+      </a>
+    </p>
 
-   <h2>6. Ihre Rechte</h2>
-   <p>
-     Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie betreffenden
-     personenbezogenen Daten:
-   </p>
-   <p style="margin-top: 12px; padding-left: 16px;">
-     – Recht auf Auskunft (Art. 15 DSGVO)<br>
-     – Recht auf Berichtigung (Art. 16 DSGVO)<br>
-     – Recht auf Löschung (Art. 17 DSGVO)<br>
-     – Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)<br>
-     – Recht auf Datenübertragbarkeit (Art. 20 DSGVO)<br>
-     – Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)
-   </p>
-   <p style="margin-top: 12px;">
-     Zur Geltendmachung Ihrer Rechte wenden Sie sich bitte an:
-     <a href="mailto:contact@ikissyourheart.com">contact@ikissyourheart.com</a>
-   </p>
+    <h2>4. Keine Cookies</h2>
+    <p>
+      Diese Website verwendet keine Cookies. Es werden keine Tracking- oder
+      Analysetools eingesetzt.
+    </p>
 
-   <h2>7. Beschwerderecht bei der Aufsichtsbehörde</h2>
-   <p>
-     Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die
-     Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren.<br><br>
-     Zuständige Aufsichtsbehörde für Nordrhein-Westfalen:<br><br>
-     Landesbeauftragte für Datenschutz und Informationsfreiheit NRW<br>
-     Kavalleriestr. 2–4<br>
-     40213 Düsseldorf<br>
-     <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener noreferrer">www.ldi.nrw.de</a>
-   </p>
+    <h2>5. Externe Links</h2>
+    <p>
+      Diese Website enthält einen Link zum eBay-Shop der Deveci/Bremkamp GbR.
+      Beim Anklicken dieses Links verlassen Sie unsere Website. Für die Inhalte
+      und Datenschutzpraktiken von eBay sind wir nicht verantwortlich. Es gelten
+      die Datenschutzbestimmungen von eBay Inc.
+    </p>
 
-   <h2>8. Aktualität dieser Datenschutzerklärung</h2>
-   <p>
-     Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Mai 2026.
-     Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher
-     bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung
-     anzupassen.
-   </p>
+    <h2>6. Ihre Rechte</h2>
+    <p>
+      Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie betreffenden
+      personenbezogenen Daten:
+    </p>
+    <p style="margin-top: 12px; padding-left: 16px;">
+      – Recht auf Auskunft (Art. 15 DSGVO)<br>
+      – Recht auf Berichtigung (Art. 16 DSGVO)<br>
+      – Recht auf Löschung (Art. 17 DSGVO)<br>
+      – Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)<br>
+      – Recht auf Datenübertragbarkeit (Art. 20 DSGVO)<br>
+      – Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)
+    </p>
+    <p style="margin-top: 12px;">
+      Zur Geltendmachung Ihrer Rechte wenden Sie sich bitte an:
+      <a href="mailto:contact@ikissyourheart.com">contact@ikissyourheart.com</a>
+    </p>
 
-   <span class="back-link" onclick="zeige('home')">← Zurück zur Startseite</span>
- </div>
+    <h2>7. Beschwerderecht bei der Aufsichtsbehörde</h2>
+    <p>
+      Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die
+      Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren.<br><br>
+      Zuständige Aufsichtsbehörde für Nordrhein-Westfalen:<br><br>
+      Landesbeauftragte für Datenschutz und Informationsfreiheit NRW<br>
+      Kavalleriestr. 2–4<br>
+      40213 Düsseldorf<br>
+      <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener noreferrer">www.ldi.nrw.de</a>
+    </p>
 
- <!-- FOOTER -->
- <footer id="main-footer">
-   <span onclick="zeige('impressum')">Impressum</span> ·
-   <span onclick="zeige('datenschutz')">Datenschutz</span>
- </footer>
+    <h2>8. Aktualität dieser Datenschutzerklärung</h2>
+    <p>
+      Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Dezember 2026.
+      Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher
+      bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung
+      anzupassen.
+    </p>
 
- <script>
-   function zeige(id) {
-     document.getElementById('home').style.display = 'none';
-     document.getElementById('impressum').classList.remove('aktiv');
-     document.getElementById('datenschutz').classList.remove('aktiv');
-     document.getElementById('main-footer').style.display = 'none';
+    <span class="back-link" onclick="zeige('home')">← Zurück zur Startseite</span>
+  </div>
 
-     if (id === 'home') {
-       document.getElementById('home').style.display = 'flex';
-       document.getElementById('main-footer').style.display = 'block';
-     } else {
-       document.getElementById(id).classList.add('aktiv');
-       window.scrollTo(0, 0);
-     }
-   }
+  <!-- FOOTER -->
+  <footer id="main-footer">
+    <span onclick="zeige('impressum')">Impressum</span> ·
+    <span onclick="zeige('datenschutz')">Datenschutz</span>
+  </footer>
 
-   // Logo Animation
-   const letters = document.querySelectorAll(".logo-letter");
-   let current = 1;
+  <script>
+    function zeige(id) {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('impressum').classList.remove('aktiv');
+      document.getElementById('datenschutz').classList.remove('aktiv');
+      document.getElementById('main-footer').style.display = 'none';
 
-   function randomAnderer(aktuell) {
-     let next;
-     do { next = Math.floor(Math.random() * letters.length); }
-     while (next === aktuell);
-     return next;
-   }
+      if (id === 'home') {
+        document.getElementById('home').style.display = 'flex';
+        document.getElementById('main-footer').style.display = 'block';
+      } else {
+        document.getElementById(id).classList.add('aktiv');
+        window.scrollTo(0, 0);
+      }
+    }
 
-   function animate() {
-     letters[current].classList.remove("rot");
-     current = randomAnderer(current);
-     letters[current].classList.add("rot");
-   }
+    // Logo Animation
+    const letters = document.querySelectorAll(".logo-letter");
+    let current = 1;
 
-   letters[current].classList.add("rot");
-   setInterval(animate, 2000);
+    function randomAnderer(aktuell) {
+      let next;
+      do { next = Math.floor(Math.random() * letters.length); }
+      while (next === aktuell);
+      return next;
+    }
 
-   // Musik
-   const audio = document.getElementById("bg-music");
-   audio.volume = 0.4;
+    function animate() {
+      letters[current].classList.remove("rot");
+      current = randomAnderer(current);
+      letters[current].classList.add("rot");
+    }
 
-   function startAudio() {
-     audio.play().then(() => {
-       document.removeEventListener("click", startAudio);
-       document.removeEventListener("touchstart", startAudio);
-       document.removeEventListener("keydown", startAudio);
-     }).catch(() => {});
-   }
+    letters[current].classList.add("rot");
+    setInterval(animate, 2000);
 
-   document.addEventListener("click", startAudio);
-   document.addEventListener("touchstart", startAudio);
-   document.addEventListener("keydown", startAudio);
- </script>
+    // Musik
+    const audio = document.getElementById("bg-music");
+    audio.volume = 0.4;
+
+    function startAudio() {
+      audio.play().then(() => {
+        document.removeEventListener("click", startAudio);
+        document.removeEventListener("touchstart", startAudio);
+        document.removeEventListener("keydown", startAudio);
+      }).catch(() => {});
+    }
+
+    document.addEventListener("click", startAudio);
+    document.addEventListener("touchstart", startAudio);
+    document.addEventListener("keydown", startAudio);
+  </script>
 
 </body>
 </html>
